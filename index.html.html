@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPSC Group C Prelims 2027 — 40-Day Master Tracker</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --pill-off: #334155;
+      --radius: 14px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --pill-off: #e2e8f0;
+      --shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 18px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .title-group h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .title-group p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-left: 8px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, select, input[type="text"], input[type="number"] {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--primary);
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    button.btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    button.btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    button.btn-danger {
+      color: var(--danger);
+    }
+
+    /* Top KPI Bar */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    /* Timer Box */
+    .timer-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timer-modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .mode-btn {
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .timer-phase {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .timer-phase.break-phase {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--warn);
+    }
+
+    .timer-display {
+      font-size: 3.1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .timer-progress-wrap {
+      width: 100%;
+      height: 7px;
+      background: var(--pill-off);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .timer-progress-bar {
+      height: 100%;
+      width: 100%;
+      background: var(--primary);
+      transition: width 0.3s linear;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .auto-tick-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    /* Day Navigation & Controls */
+    .day-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .block-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .block-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s;
+    }
+
+    .block-item.completed {
+      border-color: var(--accent);
+    }
+
+    .block-item.break-item {
+      padding: 9px 14px;
+      opacity: 0.9;
+    }
+
+    .block-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .block-time {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .block-name {
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .block-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .cycles-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .cycle-pill {
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--pill-off);
+      border: 1px solid transparent;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cycle-pill.done {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .block-done-btn {
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      margin-left: auto;
+    }
+
+    .note-input {
+      width: 100%;
+      cursor: text;
+      margin-top: 4px;
+    }
+
+    /* 40-Day Heatmap */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 7px;
+    }
+
+    @media (max-width: 600px) {
+      .heatmap-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .day-tile {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 5px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--surface-2);
+      transition: transform 0.12s, border-color 0.12s;
+    }
+
+    .day-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .day-tile.selected {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .day-tile.lvl-1 { background: rgba(16, 185, 129, 0.14); }
+    .day-tile.lvl-2 { background: rgba(16, 185, 129, 0.30); }
+    .day-tile.lvl-3 { background: rgba(16, 185, 129, 0.52); }
+    .day-tile.lvl-4 { background: rgba(16, 185, 129, 0.80); color: #fff; }
+
+    .tile-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .tile-date {
+      font-size: 0.66rem;
+      opacity: 0.85;
+    }
+
+    .tile-gk {
+      font-size: 0.65rem;
+      font-weight: 700;
+      margin-top: 2px;
+      letter-spacing: 0.03em;
+    }
+
+    .tile-hrs {
+      font-size: 0.68rem;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    /* Charts */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .charts-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-box {
+      position: relative;
+      height: 250px;
+      width: 100%;
+    }
+
+    /* 8-Subject Syllabus Tracker */
+    .syllabus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .sub-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .sub-bar-bg {
+      width: 100%;
+      height: 7px;
+      background: var(--pill-off);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .sub-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .sub-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .mini-btns {
+      display: flex;
+      gap: 5px;
+    }
+
+    .mini-btns button {
+      padding: 3px 9px;
+      font-weight: 700;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      align-items: center;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="title-group">
+        <h1>
+          MPSC Group C Prelims 2027 — 40-Day Master Tracker
+          <span class="badge" id="countdownBadge">Exam: Jan 24, 2027</span>
+        </h1>
+        <p>Dec 15, 2026 – Jan 23, 2027 • 8 Subjects • 5:00 AM – 11:00 PM Routine (Max 11h 40m Pure Focus/Day)</p>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggleBtn" title="Toggle Dark/Light Theme">🌓 Theme</button>
+        <button id="exportBtn" title="Download JSON Backup">⬇ Export Backup</button>
+        <button id="importBtn" title="Restore JSON Backup">⬆ Import Backup</button>
+        <input type="file" id="importFileInput" accept=".json" style="display:none" />
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Selected Day Focus</div>
+        <div class="kpi-value" id="kpiDayHours">0h 00m</div>
+        <div class="kpi-sub" id="kpiDayCycles">0 / 22 focus cycles completed</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">40-Day Cumulative Study</div>
+        <div class="kpi-value" id="kpiTotalHours">0.0 hrs</div>
+        <div class="kpi-sub" id="kpiAvgHours">Daily Avg: 0.0 hrs across active days</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Consistency Streak</div>
+        <div class="kpi-value" id="kpiActiveDays">0 / 40 Days</div>
+        <div class="kpi-sub" id="kpiPhaseLabel">Phase 1: Core Coverage + PYQs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">8-Subject Syllabus</div>
+        <div class="kpi-value" id="kpiSyllabusPct">0%</div>
+        <div class="kpi-sub" id="kpiSyllabusSub">0 / 0 topics completed</div>
+      </div>
+    </section>
+
+    <!-- Main Section: Left = Daily Checklist, Right = Timer + Heatmap -->
+    <section class="main-grid">
+      <!-- Left: Daily Routine Checklist -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title" id="selectedDayHeading">Day 1 — Tue, Dec 15, 2026</div>
+            <div class="block-meta" id="phaseSubHeading">Phase 1: Core Coverage + PYQs (Days 1–30)</div>
+          </div>
+          <div class="day-controls">
+            <button id="prevDayBtn">◀ Prev</button>
+            <select id="daySelect"></select>
+            <button id="nextDayBtn">Next ▶</button>
+          </div>
+        </div>
+
+        <div class="day-controls" style="justify-content: space-between; background: var(--surface-2); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label for="gkSubjectSelect" style="font-size:0.82rem; font-weight:600;">Morning GK Subject:</label>
+            <select id="gkSubjectSelect">
+              <option value="Indian Polity">Day 1: Indian Polity</option>
+              <option value="Economy">Day 2: Economy</option>
+              <option value="Geography">Day 3: Geography</option>
+              <option value="Modern History">Day 4: Modern History</option>
+              <option value="General Science">Day 5: General Science</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label for="quantCycleMode" style="font-size:0.82rem; font-weight:600;">Math/Reasoning:</label>
+            <select id="quantCycleMode">
+              <option value="50">50m / 10m (3 Cycles — Recommended)</option>
+              <option value="25">25m / 5m (6 Cycles)</option>
+            </select>
+            <button id="resetDayBtn" class="btn-danger" title="Clear ticks for this day">Reset Day</button>
+          </div>
+        </div>
+
+        <div class="block-list" id="routineBlocksContainer"></div>
+
+        <div>
+          <label for="dailyNoteInput" style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">Today's Topic / PYQ / Mock Log:</label>
+          <input type="text" id="dailyNoteInput" class="note-input" placeholder="e.g., Polity: Parliament + 30 PYQs | Math: Percentage | Reasoning: Seating Arrangement" />
+        </div>
+      </div>
+
+      <!-- Right: Live Timer + 40-Day Heatmap -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <!-- Live Focus & Break Timer -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Live Focus & Break Timer</div>
+            <label class="auto-tick-label">
+              <input type="checkbox" id="autoTickCheckbox" checked />
+              Auto-tick next cycle on finish
+            </label>
+          </div>
+
+          <div class="timer-box">
+            <div class="timer-modes" id="timerModes">
+              <button class="mode-btn active" data-focus="25" data-break="5">25m / 5m (GK & CA)</button>
+              <button class="mode-btn" data-focus="50" data-break="10">50m / 10m (Math & Reas)</button>
+              <button class="mode-btn" data-focus="60" data-break="0">60m Long Break</button>
+              <button class="mode-btn" data-focus="60" data-break="0">60m OMR Mock</button>
+            </div>
+
+            <div class="timer-phase" id="timerPhaseBadge">FOCUS SESSION • 25 MIN</div>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+
+            <div class="timer-progress-wrap">
+              <div class="timer-progress-bar" id="timerProgressBar"></div>
+            </div>
+
+            <div class="timer-controls">
+              <button class="btn-primary" id="timerStartBtn">▶ Start</button>
+              <button id="timerPauseBtn">⏸ Pause</button>
+              <button id="timerResetBtn">↺ Reset</button>
+              <button id="timerSwitchPhaseBtn">⇄ Switch Focus/Break</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 40-Day Consistency Heatmap -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">40-Day Consistency Map (Dec 15 – Jan 23)</div>
+            <div class="legend">
+              <span><i class="dot" style="background:var(--surface-2)"></i>0h</span>
+              <span><i class="dot" style="background:rgba(16,185,129,0.14)"></i>&lt;4h</span>
+              <span><i class="dot" style="background:rgba(16,185,129,0.30)"></i>4–7h</span>
+              <span><i class="dot" style="background:rgba(16,185,129,0.52)"></i>7–9.5h</span>
+              <span><i class="dot" style="background:rgba(16,185,129,0.80)"></i>9.5h+</span>
+            </div>
+          </div>
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analytics Graphs -->
+    <section class="charts-row">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Daily Pure Study Hours vs. 11.67h Target (40 Days)</div>
+        </div>
+        <div class="chart-box">
+          <canvas id="dailyHoursChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Subject-Wise Focus Hours Distribution (All 8 Subjects)</div>
+        </div>
+        <div class="chart-box">
+          <canvas id="subjectChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8-Subject Chapter & Topic Progress Tracker -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">8-Subject Chapter & Topic Completion Tracker</div>
+          <div class="block-meta">Pre-loaded with your completed topics so far — adjust completed or total target topics anytime</div>
+        </div>
+      </div>
+      <div class="syllabus-grid" id="syllabusGrid"></div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "mpsc_2027_master_tracker_v1";
+    const TOTAL_DAYS = 40;
+    const START_DATE = new Date(2026, 11, 15); // Dec 15, 2026 (Month is 0-indexed: 11 = Dec)
+    const EXAM_DATE = new Date(2027, 0, 24);   // Jan 24, 2027
+
+    const GK_ROTATION = [
+      "Indian Polity",
+      "Economy",
+      "Geography",
+      "Modern History",
+      "General Science"
+    ];
+
+    const GK_SHORT = {
+      "Indian Polity": "POL",
+      "Economy": "ECO",
+      "Geography": "GEO",
+      "Modern History": "HIS",
+      "General Science": "SCI"
+    };
+
+    const ALL_8_SUBJECTS = [
+      "Indian Polity",
+      "Economy",
+      "Geography",
+      "Modern History",
+      "General Science",
+      "Mathematics",
+      "Reasoning",
+      "Current Affairs"
+    ];
+
+    const DEFAULT_SYLLABUS = {
+      "Indian Polity":   { done: 2,   total: 18 },
+      "Economy":         { done: 1.5, total: 15 },
+      "Geography":       { done: 1,   total: 16 },
+      "Modern History":  { done: 1,   total: 18 },
+      "General Science": { done: 0,   total: 18 },
+      "Mathematics":     { done: 4,   total: 16 },
+      "Reasoning":       { done: 1,   total: 15 },
+      "Current Affairs": { done: 0,   total: 12 }
+    };
+
+    function getDateForDay(dayIndex) {
+      const d = new Date(START_DATE);
+      d.setDate(START_DATE.getDate() + dayIndex);
+      return d;
+    }
+
+    function formatDateShort(dateObj) {
+      return dateObj.toLocaleDateString("en-IN", { day: "2-digit", month: "short" });
+    }
+
+    function formatDateFull(dateObj) {
+      return dateObj.toLocaleDateString("en-IN", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function getPhaseInfo(dayNumber) {
+      if (dayNumber <= 30) return { short: "Phase 1: Core + PYQs", full: "Phase 1: Core Coverage + PYQs (Days 1–30)" };
+      if (dayNumber <= 37) return { short: "Phase 2: Rapid Revision", full: "Phase 2: Rapid Revision & Error Logs (Days 31–37)" };
+      return { short: "Phase 3: Final OMR Mocks", full: "Phase 3: Final 60-Min OMR Mocks (Days 38–40)" };
+    }
+
+    function createInitialState() {
+      const days = [];
+      for (let i = 0; i < TOTAL_DAYS; i++) {
+        days.push({
+          gkSubject: GK_ROTATION[i % 5],
+          quantMode: "50", // "50" = 3 cycles of 50m, "25" = 6 cycles of 25m
+          cycles: {
+            gk1: [false, false, false, false, false, false], // 6 x 25m
+            gk2: [false, false, false, false, false, false], // 6 x 25m
+            gkPyq: [false, false],                           // 2 x 25m
+            math: [false, false, false],                     // 3 x 50m (or 6 x 25m)
+            reasoning: [false, false, false],                // 3 x 50m (or 6 x 25m)
+            ca: [false, false]                               // 2 x 25m
+          },
+          breaks: {
+            b1: false, // 8-9 AM
+            b2: false, // 1-2 PM
+            b3: false, // 5-6 PM
+            b4: false  // 9-10 PM
+          },
+          note: ""
+        });
+      }
+      return {
+        selectedDay: 0,
+        theme: "dark",
+        days,
+        syllabus: JSON.parse(JSON.stringify(DEFAULT_SYLLABUS))
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        if (!parsed.days || parsed.days.length !== TOTAL_DAYS) return createInitialState();
+        if (!parsed.syllabus) parsed.syllabus = JSON.parse(JSON.stringify(DEFAULT_SYLLABUS));
+        return parsed;
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Calculate minutes studied on a given day object
+    function getDayBreakdownMinutes(dayObj) {
+      const qLen = dayObj.quantMode === "50" ? 50 : 25;
+      const gkMins =
+        dayObj.cycles.gk1.filter(Boolean).length * 25 +
+        dayObj.cycles.gk2.filter(Boolean).length * 25 +
+        dayObj.cycles.gkPyq.filter(Boolean).length * 25;
+      const mathMins = dayObj.cycles.math.filter(Boolean).length * qLen;
+      const reasMins = dayObj.cycles.reasoning.filter(Boolean).length * qLen;
+      const caMins = dayObj.cycles.ca.filter(Boolean).length * 25;
+
+      return {
+        gkMins,
+        mathMins,
+        reasMins,
+        caMins,
+        totalMins: gkMins + mathMins + reasMins + caMins
+      };
+    }
+
+    function formatMinsToHm(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return `${h}h ${String(m).padStart(2, "0")}m`;
+    }
+
+    // DOM Elements
+    const daySelect = document.getElementById("daySelect");
+    const gkSubjectSelect = document.getElementById("gkSubjectSelect");
+    const quantCycleMode = document.getElementById("quantCycleMode");
+    const routineBlocksContainer = document.getElementById("routineBlocksContainer");
+    const dailyNoteInput = document.getElementById("dailyNoteInput");
+    const heatmapGrid = document.getElementById("heatmapGrid");
+    const syllabusGrid = document.getElementById("syllabusGrid");
+
+    // Populate Day Dropdown
+    function populateDayDropdown() {
+      daySelect.innerHTML = "";
+      for (let i = 0; i < TOTAL_DAYS; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `Day ${i + 1} (${formatDateShort(getDateForDay(i))})`;
+        daySelect.appendChild(opt);
+      }
+    }
+
+    // Update Countdown Badge
+    function updateCountdown() {
+      const now = new Date();
+      const diffMs = EXAM_DATE - now;
+      const daysLeft = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+      document.getElementById("countdownBadge").textContent =
+        `Exam: Jan 24, 2027 (${daysLeft} days from today)`;
+    }
+
+    // Render Selected Day Routine
+    function renderSelectedDay() {
+      const idx = state.selectedDay;
+      const dayObj = state.days[idx];
+      const dateObj = getDateForDay(idx);
+      const phase = getPhaseInfo(idx + 1);
+
+      daySelect.value = idx;
+      gkSubjectSelect.value = dayObj.gkSubject;
+      quantCycleMode.value = dayObj.quantMode;
+      dailyNoteInput.value = dayObj.note || "";
+
+      document.getElementById("selectedDayHeading").textContent =
+        `Day ${idx + 1} — ${formatDateFull(dateObj)}`;
+      document.getElementById("phaseSubHeading").textContent = phase.full;
+
+      const qUnit = dayObj.quantMode === "50" ? "50m/10m" : "25m/5m";
+
+      const blocks = [
+        {
+          type: "study",
+          key: "gk1",
+          time: "5:00 AM – 8:00 AM",
+          title: `${dayObj.gkSubject} — Block 1 (Concept & Reading)`,
+          meta: "6 cycles × 25m/5m • 2h 30m pure focus"
+        },
+        {
+          type: "break",
+          key: "b1",
+          time: "8:00 AM – 9:00 AM",
+          title: "Long Break 1 (1 Hour Off-Desk — Breakfast & Shower)"
+        },
+        {
+          type: "study",
+          key: "gk2",
+          title: `${dayObj.gkSubject} — Block 2 (Deep Study & Margin Notes)`,
+          time: "9:00 AM – 12:00 PM",
+          meta: "6 cycles × 25m/5m • 2h 30m pure focus"
+        },
+        {
+          type: "study",
+          key: "gkPyq",
+          time: "12:00 PM – 1:00 PM",
+          title: `${dayObj.gkSubject} — Topic PYQs & Recall (25–30 Qs)`,
+          meta: "2 cycles × 25m/5m • 50m pure focus"
+        },
+        {
+          type: "break",
+          key: "b2",
+          time: "1:00 PM – 2:00 PM",
+          title: "Long Break 2 (1 Hour Off-Desk — Lunch & Midday Reset)"
+        },
+        {
+          type: "study",
+          key: "math",
+          time: "2:00 PM – 5:00 PM",
+          title: "Mathematics (Formulas + Practice Sets)",
+          meta: `${dayObj.cycles.math.length} cycles × ${qUnit} • 2h 30m pure focus`
+        },
+        {
+          type: "break",
+          key: "b3",
+          time: "5:00 PM – 6:00 PM",
+          title: "Long Break 3 (1 Hour Off-Desk — Walk, Tea & Screen-Free Rest)"
+        },
+        {
+          type: "study",
+          key: "reasoning",
+          time: "6:00 PM – 9:00 PM",
+          title: "Reasoning (Timed Drills & Puzzles)",
+          meta: `${dayObj.cycles.reasoning.length} cycles × ${qUnit} • 2h 30m pure focus`
+        },
+        {
+          type: "break",
+          key: "b4",
+          time: "9:00 PM – 10:00 PM",
+          title: "Long Break 4 (1 Hour Off-Desk — Dinner & Wind-Down)"
+        },
+        {
+          type: "study",
+          key: "ca",
+          time: "10:00 PM – 11:00 PM",
+          title: "Current Affairs (Maharashtra + National Monthly MCQs)",
+          meta: "2 cycles × 25m/5m • 50m pure focus"
+        }
+      ];
+
+      routineBlocksContainer.innerHTML = "";
+
+      blocks.forEach((b) => {
+        const div = document.createElement("div");
+
+        if (b.type === "break") {
+          const isChecked = dayObj.breaks[b.key];
+          div.className = `block-item break-item ${isChecked ? "completed" : ""}`;
+          div.innerHTML = `
+            <div class="block-top">
+              <div>
+                <span class="block-time">${b.time}</span>
+                <div class="block-name" style="font-size:0.86rem;">${b.title}</div>
+              </div>
+              <button class="cycle-pill ${isChecked ? "done" : ""}" data-break="${b.key}">
+                ${isChecked ? "✓ Rest Taken" : "Mark Rest"}
+              </button>
+            </div>
+          `;
+        } else {
+          const arr = dayObj.cycles[b.key];
+          const allDone = arr.every(Boolean);
+          div.className = `block-item ${allDone ? "completed" : ""}`;
+
+          const pillsHtml = arr
+            .map(
+              (done, cIdx) =>
+                `<button class="cycle-pill ${done ? "done" : ""}" data-block="${b.key}" data-cidx="${cIdx}">
+                  C${cIdx + 1} ${done ? "✓" : ""}
+                </button>`
+            )
+            .join("");
+
+          div.innerHTML = `
+            <div class="block-top">
+              <div>
+                <span class="block-time">${b.time}</span>
+                <div class="block-name">${b.title}</div>
+                <div class="block-meta">${b.meta}</div>
+              </div>
+              <button class="block-done-btn ${allDone ? "btn-accent" : ""}" data-toggle-all="${b.key}">
+                ${allDone ? "✓ Block Done" : "Complete All"}
+              </button>
+            </div>
+            <div class="cycles-row">${pillsHtml}</div>
+          `;
+        }
+
+        routineBlocksContainer.appendChild(div);
+      });
+
+      updateKPIs();
+      renderHeatmap();
+      updateCharts();
+    }
+
+    // Event Delegation for Routine Blocks
+    routineBlocksContainer.addEventListener("click", (e) => {
+      const dayObj = state.days[state.selectedDay];
+
+      const cycleBtn = e.target.closest("[data-block]");
+      if (cycleBtn) {
+        const key = cycleBtn.dataset.block;
+        const cIdx = Number(cycleBtn.dataset.cidx);
+        dayObj.cycles[key][cIdx] = !dayObj.cycles[key][cIdx];
+        saveState();
+        renderSelectedDay();
+        return;
+      }
+
+      const toggleAllBtn = e.target.closest("[data-toggle-all]");
+      if (toggleAllBtn) {
+        const key = toggleAllBtn.dataset.toggleAll;
+        const arr = dayObj.cycles[key];
+        const targetVal = !arr.every(Boolean);
+        dayObj.cycles[key] = arr.map(() => targetVal);
+        saveState();
+        renderSelectedDay();
+        return;
+      }
+
+      const breakBtn = e.target.closest("[data-break]");
+      if (breakBtn) {
+        const bKey = breakBtn.dataset.break;
+        dayObj.breaks[bKey] = !dayObj.breaks[bKey];
+        saveState();
+        renderSelectedDay();
+      }
+    });
+
+    // Change GK Subject for Selected Day
+    gkSubjectSelect.addEventListener("change", (e) => {
+      state.days[state.selectedDay].gkSubject = e.target.value;
+      saveState();
+      renderSelectedDay();
+    });
+
+    // Change Math/Reasoning Cycle Mode (50m vs 25m)
+    quantCycleMode.addEventListener("change", (e) => {
+      const mode = e.target.value;
+      const dayObj = state.days[state.selectedDay];
+      if (dayObj.quantMode === mode) return;
+      dayObj.quantMode = mode;
+      const newLen = mode === "50" ? 3 : 6;
+      dayObj.cycles.math = Array(newLen).fill(false);
+      dayObj.cycles.reasoning = Array(newLen).fill(false);
+      saveState();
+      renderSelectedDay();
+    });
+
+    // Daily Note Input
+    dailyNoteInput.addEventListener("input", (e) => {
+      state.days[state.selectedDay].note = e.target.value;
+      saveState();
+    });
+
+    // Day Navigation
+    daySelect.addEventListener("change", (e) => {
+      state.selectedDay = Number(e.target.value);
+      saveState();
+      renderSelectedDay();
+    });
+
+    document.getElementById("prevDayBtn").addEventListener("click", () => {
+      if (state.selectedDay > 0) {
+        state.selectedDay--;
+        saveState();
+        renderSelectedDay();
+      }
+    });
+
+    document.getElementById("nextDayBtn").addEventListener("click", () => {
+      if (state.selectedDay < TOTAL_DAYS - 1) {
+        state.selectedDay++;
+        saveState();
+        renderSelectedDay();
+      }
+    });
+
+    document.getElementById("resetDayBtn").addEventListener("click", () => {
+      if (!confirm(`Reset all cycle ticks for Day ${state.selectedDay + 1}?`)) return;
+      const d = state.days[state.selectedDay];
+      const qLen = d.quantMode === "50" ? 3 : 6;
+      d.cycles = {
+        gk1: Array(6).fill(false),
+        gk2: Array(6).fill(false),
+        gkPyq: Array(2).fill(false),
+        math: Array(qLen).fill(false),
+        reasoning: Array(qLen).fill(false),
+        ca: Array(2).fill(false)
+      };
+      d.breaks = { b1: false, b2: false, b3: false, b4: false };
+      saveState();
+      renderSelectedDay();
+    });
+
+    // Render 40-Day Heatmap
+    function renderHeatmap() {
+      heatmapGrid.innerHTML = "";
+      for (let i = 0; i < TOTAL_DAYS; i++) {
+        const dObj = state.days[i];
+        const mins = getDayBreakdownMinutes(dObj).totalMins;
+        const hrs = mins / 60;
+
+        let lvl = "";
+        if (hrs > 0 && hrs < 4) lvl = "lvl-1";
+        else if (hrs >= 4 && hrs < 7) lvl = "lvl-2";
+        else if (hrs >= 7 && hrs < 9.5) lvl = "lvl-3";
+        else if (hrs >= 9.5) lvl = "lvl-4";
+
+        const tile = document.createElement("div");
+        tile.className = `day-tile ${lvl} ${i === state.selectedDay ? "selected" : ""}`;
+        tile.title = `Day ${i + 1} (${formatDateShort(getDateForDay(i))}) — ${dObj.gkSubject}: ${hrs.toFixed(1)} hrs`;
+        tile.innerHTML = `
+          <div class="tile-num">D${i + 1}</div>
+          <div class="tile-date">${formatDateShort(getDateForDay(i))}</div>
+          <div class="tile-gk">${GK_SHORT[dObj.gkSubject] || "GK"}</div>
+          <div class="tile-hrs">${hrs > 0 ? hrs.toFixed(1) + "h" : "—"}</div>
+        `;
+        tile.addEventListener("click", () => {
+          state.selectedDay = i;
+          saveState();
+          renderSelectedDay();
+        });
+        heatmapGrid.appendChild(tile);
+      }
+    }
+
+    // Update Top KPI Cards
+    function updateKPIs() {
+      const selDay = state.days[state.selectedDay];
+      const selBreak = getDayBreakdownMinutes(selDay);
+      const totalCyclesPossible =
+        selDay.cycles.gk1.length +
+        selDay.cycles.gk2.length +
+        selDay.cycles.gkPyq.length +
+        selDay.cycles.math.length +
+        selDay.cycles.reasoning.length +
+        selDay.cycles.ca.length;
+      const doneCycles =
+        selDay.cycles.gk1.filter(Boolean).length +
+        selDay.cycles.gk2.filter(Boolean).length +
+        selDay.cycles.gkPyq.filter(Boolean).length +
+        selDay.cycles.math.filter(Boolean).length +
+        selDay.cycles.reasoning.filter(Boolean).length +
+        selDay.cycles.ca.filter(Boolean).length;
+
+      document.getElementById("kpiDayHours").textContent = formatMinsToHm(selBreak.totalMins);
+      document.getElementById("kpiDayCycles").textContent =
+        `${doneCycles} / ${totalCyclesPossible} focus cycles completed`;
+
+      let cumulativeMins = 0;
+      let activeDaysCount = 0;
+      state.days.forEach((d) => {
+        const m = getDayBreakdownMinutes(d).totalMins;
+        cumulativeMins += m;
+        if (m > 0) activeDaysCount++;
+      });
+
+      const cumHrs = cumulativeMins / 60;
+      const avgHrs = activeDaysCount > 0 ? cumHrs / activeDaysCount : 0;
+
+      document.getElementById("kpiTotalHours").textContent = `${cumHrs.toFixed(1)} hrs`;
+      document.getElementById("kpiAvgHours").textContent =
+        `Daily Avg: ${avgHrs.toFixed(1)} hrs across ${activeDaysCount} active day(s)`;
+
+      document.getElementById("kpiActiveDays").textContent = `${activeDaysCount} / 40 Days`;
+      document.getElementById("kpiPhaseLabel").textContent = getPhaseInfo(state.selectedDay + 1).short;
+
+      // Syllabus KPI
+      let subDone = 0;
+      let subTotal = 0;
+      ALL_8_SUBJECTS.forEach((s) => {
+        subDone += Number(state.syllabus[s].done) || 0;
+        subTotal += Number(state.syllabus[s].total) || 0;
+      });
+      const pct = subTotal > 0 ? Math.round((subDone / subTotal) * 100) : 0;
+      document.getElementById("kpiSyllabusPct").textContent = `${pct}%`;
+      document.getElementById("kpiSyllabusSub").textContent = `${subDone} / ${subTotal} topics completed`;
+    }
+
+    // Render 8-Subject Syllabus Grid
+    function renderSyllabus() {
+      syllabusGrid.innerHTML = "";
+      ALL_8_SUBJECTS.forEach((sub) => {
+        const item = state.syllabus[sub];
+        const pct = item.total > 0 ? Math.min(100, Math.round((item.done / item.total) * 100)) : 0;
+        const card = document.createElement("div");
+        card.className = "sub-card";
+        card.innerHTML = `
+          <div class="sub-top">
+            <span>${sub}</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="sub-bar-bg">
+            <div class="sub-bar-fill" style="width:${pct}%"></div>
+          </div>
+          <div class="sub-controls">
+            <span>Done: <strong>${item.done}</strong> / ${item.total} topics</span>
+            <div class="mini-btns">
+              <button data-sub="${sub}" data-delta="-0.5" title="Decrease by 0.5">-0.5</button>
+              <button data-sub="${sub}" data-delta="0.5" title="Increase by 0.5">+0.5</button>
+              <button data-sub="${sub}" data-delta="1" title="Increase by 1">+1</button>
+              <button data-edit-total="${sub}" title="Edit total target topics">Target</button>
+            </div>
+          </div>
+        `;
+        syllabusGrid.appendChild(card);
+      });
+    }
+
+    syllabusGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-sub]");
+      if (btn) {
+        const sub = btn.dataset.sub;
+        const delta = Number(btn.dataset.delta);
+        const cur = Number(state.syllabus[sub].done) || 0;
+        state.syllabus[sub].done = Math.max(0, Math.round((cur + delta) * 10) / 10);
+        saveState();
+        renderSyllabus();
+        updateKPIs();
+        return;
+      }
+      const targetBtn = e.target.closest("[data-edit-total]");
+      if (targetBtn) {
+        const sub = targetBtn.dataset.editTotal;
+        const val = prompt(`Set total target topics/chapters for ${sub}:`, state.syllabus[sub].total);
+        if (val !== null && !isNaN(Number(val)) && Number(val) > 0) {
+          state.syllabus[sub].total = Number(val);
+          saveState();
+          renderSyllabus();
+          updateKPIs();
+        }
+      }
+    });
+
+    // Charts Setup (Chart.js)
+    let dailyChart = null;
+    let subjectChart = null;
+
+    function updateCharts() {
+      if (typeof Chart === "undefined") return;
+
+      const isLight = document.body.classList.contains("light");
+      const textColor = isLight ? "#334155" : "#cbd5e1";
+      const gridColor = isLight ? "rgba(148,163,184,0.25)" : "rgba(148,163,184,0.15)";
+
+      const labels = Array.from({ length: TOTAL_DAYS }, (_, i) => `D${i + 1}`);
+      const dailyHoursData = state.days.map((d) =>
+        Number((getDayBreakdownMinutes(d).totalMins / 60).toFixed(2))
+      );
+      const targetLineData = Array(TOTAL_DAYS).fill(11.67);
+
+      const subjectHoursMap = {};
+      ALL_8_SUBJECTS.forEach((s) => (subjectHoursMap[s] = 0));
+
+      state.days.forEach((d) => {
+        const b = getDayBreakdownMinutes(d);
+        subjectHoursMap[d.gkSubject] = (subjectHoursMap[d.gkSubject] || 0) + b.gkMins / 60;
+        subjectHoursMap["Mathematics"] += b.mathMins / 60;
+        subjectHoursMap["Reasoning"] += b.reasMins / 60;
+        subjectHoursMap["Current Affairs"] += b.caMins / 60;
+      });
+
+      const subLabels = ALL_8_SUBJECTS;
+      const subValues = subLabels.map((s) => Number(subjectHoursMap[s].toFixed(2)));
+
+      if (dailyChart) dailyChart.destroy();
+      dailyChart = new Chart(document.getElementById("dailyHoursChart"), {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Hours Studied",
+              data: dailyHoursData,
+              backgroundColor: "rgba(99, 102, 241, 0.78)",
+              borderRadius: 4
+            },
+            {
+              type: "line",
+              label: "Ceiling (11.67h)",
+              data: targetLineData,
+              borderColor: "#10b981",
+              borderDash: [5, 5],
+              borderWidth: 1.5,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { ticks: { color: textColor, maxRotation: 0, autoSkip: true, maxTicksLimit: 10 }, grid: { display: false } },
+            y: { min: 0, max: 13, ticks: { color: textColor }, grid: { color: gridColor } }
+          },
+          plugins: {
+            legend: { labels: { color: textColor } }
+          }
+        }
+      });
+
+      if (subjectChart) subjectChart.destroy();
+      subjectChart = new Chart(document.getElementById("subjectChart"), {
+        type: "bar",
+        data: {
+          labels: subLabels,
+          datasets: [
+            {
+              label: "Total Hours",
+              data: subValues,
+              backgroundColor: [
+                "#6366f1",
+                "#10b981",
+                "#06b6d4",
+                "#f59e0b",
+                "#ec4899",
+                "#8b5cf6",
+                "#14b8a6",
+                "#f97316"
+              ],
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { min: 0, ticks: { color: textColor }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor }, grid: { display: false } }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    // Live Pomodoro & Deep-Work Timer Logic
+    let focusDurationMins = 25;
+    let breakDurationMins = 5;
+    let isBreakPhase = false;
+    let totalSeconds = focusDurationMins * 60;
+    let remainingSeconds = totalSeconds;
+    let timerInterval = null;
+
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerPhaseBadge = document.getElementById("timerPhaseBadge");
+    const timerProgressBar = document.getElementById("timerProgressBar");
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+      } catch (e) {}
+    }
+
+    function autoTickNextCycle() {
+      if (!document.getElementById("autoTickCheckbox").checked) return;
+      const dayObj = state.days[state.selectedDay];
+      const order = focusDurationMins === 50
+        ? ["math", "reasoning", "gk1", "gk2", "gkPyq", "ca"]
+        : ["gk1", "gk2", "gkPyq", "ca", "math", "reasoning"];
+
+      for (const key of order) {
+        const idx = dayObj.cycles[key].indexOf(false);
+        if (idx !== -1) {
+          dayObj.cycles[key][idx] = true;
+          saveState();
+          renderSelectedDay();
+          break;
+        }
+      }
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      timerDisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const pct = totalSeconds > 0 ? (remainingSeconds / totalSeconds) * 100 : 0;
+      timerProgressBar.style.width = `${pct}%`;
+
+      if (isBreakPhase) {
+        timerPhaseBadge.textContent = `BREAK • ${breakDurationMins} MIN`;
+        timerPhaseBadge.classList.add("break-phase");
+      } else {
+        timerPhaseBadge.textContent = `FOCUS SESSION • ${focusDurationMins} MIN`;
+        timerPhaseBadge.classList.remove("break-phase");
+      }
+    }
+
+    function setTimerPhase(breakMode) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      isBreakPhase = breakMode;
+      const mins = isBreakPhase ? breakDurationMins : focusDurationMins;
+      totalSeconds = Math.max(1, mins) * 60;
+      remainingSeconds = totalSeconds;
+      updateTimerUI();
+    }
+
+    document.getElementById("timerModes").addEventListener("click", (e) => {
+      const btn = e.target.closest(".mode-btn");
+      if (!btn) return;
+      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      focusDurationMins = Number(btn.dataset.focus);
+      breakDurationMins = Number(btn.dataset.break);
+      setTimerPhase(false);
+    });
+
+    document.getElementById("timerStartBtn").addEventListener("click", () => {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          playChime();
+          if (!isBreakPhase) {
+            autoTickNextCycle();
+            if (breakDurationMins > 0) {
+              setTimerPhase(true);
+            } else {
+              setTimerPhase(false);
+            }
+          } else {
+            setTimerPhase(false);
+          }
+        }
+      }, 1000);
+    });
+
+    document.getElementById("timerPauseBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    });
+
+    document.getElementById("timerResetBtn").addEventListener("click", () => {
+      setTimerPhase(isBreakPhase);
+    });
+
+    document.getElementById("timerSwitchPhaseBtn").addEventListener("click", () => {
+      if (breakDurationMins === 0) return;
+      setTimerPhase(!isBreakPhase);
+    });
+
+    // Theme Toggle
+    function applyTheme() {
+      if (state.theme === "light") document.body.classList.add("light");
+      else document.body.classList.remove("light");
+      updateCharts();
+    }
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      saveState();
+      applyTheme();
+    });
+
+    // Export / Import JSON Backup
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `mpsc-2027-tracker-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const importFileInput = document.getElementById("importFileInput");
+    document.getElementById("importBtn").addEventListener("click", () => {
+      importFileInput.click();
+    });
+
+    importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!imported.days || imported.days.length !== TOTAL_DAYS) {
+            alert("Invalid backup file format.");
+            return;
+          }
+          state = imported;
+          saveState();
+          applyTheme();
+          renderSelectedDay();
+          renderSyllabus();
+          alert("Backup restored successfully!");
+        } catch (err) {
+          alert("Could not read JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Initialize App
+    populateDayDropdown();
+    updateCountdown();
+    applyTheme();
+    renderSelectedDay();
+    renderSyllabus();
+    updateTimerUI();
+  </script>
+</body>
+</html>
